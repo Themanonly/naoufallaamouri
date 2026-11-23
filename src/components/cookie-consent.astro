@@ -119,8 +119,7 @@ const copy = isEnglish
     });
   });
 
-  const existingConsent = readConsent();
-  if (!existingConsent) consentBanner.hidden = false;
+  // Optional preferences stay disabled until the visitor opens the footer settings.
 
   window.addEventListener("open-cookie-settings", openPreferences);
 </script>
@@ -144,7 +143,7 @@ const copy = isEnglish
     padding: 1rem;
     border: 1px solid var(--white-icon-tr);
     border-radius: 0.85rem;
-    background: rgba(16, 16, 16, 0.96);
+    background: #fbfaf6;
     box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(16px);
   }
@@ -186,7 +185,7 @@ const copy = isEnglish
   .cookie-preferences__save:hover,
   .cookie-preferences__save:focus-visible {
     border-color: var(--sec);
-    background: rgba(164, 118, 255, 0.24);
+    background: #e1e9d7;
     outline: none;
   }
 
