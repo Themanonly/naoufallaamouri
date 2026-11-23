@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "./nav.astro";
 import Footer from "./footer.astro";
+import DirectionIcon from "./DirectionIcon.astro";
 import { languages, studio, wa, displayPhone, phone, email, type Locale } from "../data/studio";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -10,6 +11,8 @@ const language = languages.find(item => item.id === locale)!;
 const rtl = locale === "ar" || locale === "darija";
 const amount = (value: number) => new Intl.NumberFormat("fr-MA").format(value).replace(/[\s\u202f]+/g, "\u00a0");
 const quote = (name: string, price: number) => wa(c.message + " " + name + " (" + c.from.toLowerCase() + " " + amount(price) + " DH).");
+const portraitSizes = "(max-width: 526px) calc(80vw - 30px), (max-width: 670px) 390px, (max-width: 850px) 37vw, (max-width: 1354px) 35vw, 468px";
+const coverSizes = "(max-width: 670px) calc(100vw - 38px), (max-width: 850px) 44vw, (max-width: 1354px) 43vw, 584px";
 const archived = [
   ["Casa Beauty Lab","casa-beauty-lab","https://casabeautylab-casablanca.netlify.app/"],
   ["Coco Beauty Bar","coco-beauty-bar","https://coco-beauty-bar-casablanca.netlify.app/"],
@@ -33,32 +36,35 @@ const archived = [
         <p class="kicker role"><i aria-hidden="true"></i>{c.role}</p>
         <h1 id="name" dir="ltr">Naoufal<br/><em>Laamouri<span>.</span></em></h1>
         <p class="intro">{c.intro}</p>
-        <div class="actions"><a class="button" href={wa()}>{c.talk}<span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">{c.workAction}<span aria-hidden="true">↓</span></a></div>
+        <div class="actions"><a class="button" href={wa()}>{c.talk}<DirectionIcon/></a><a class="text-link" href="#projects">{c.workAction}<DirectionIcon direction="down"/></a></div>
       </div>
       <figure class="portrait">
         <div class="portrait-art">
           <div class="arch" aria-hidden="true"></div>
-          <img src="/studio/naoufal-700.webp" srcset="/studio/naoufal-380.webp 380w, /studio/naoufal-700.webp 700w" sizes="(max-width: 740px) 90vw, 44vw" width="700" height="699" fetchpriority="high" alt="Naoufal Laamouri"/>
+          <picture>
+            <source type="image/avif" sizes={portraitSizes} srcset="/studio/naoufal-320.avif 320w, /studio/naoufal-480.avif 480w, /studio/naoufal-700.avif 700w"/>
+            <img src="/studio/naoufal-700.webp" srcset="/studio/naoufal-380.webp 380w, /studio/naoufal-700.webp 700w" sizes={portraitSizes} width="700" height="699" fetchpriority="high" alt="Naoufal Laamouri"/>
+          </picture>
         </div>
         <figcaption><span class="pin" aria-hidden="true"></span>{c.location}</figcaption>
       </figure>
     </section>
     <section id="projects" class="wrap section work" aria-labelledby="work-head">
-      <header class="section-head"><h2 id="work-head">{c.projectsTitle}<span>.</span></h2><a href="#pricing" class="text-link">{c.pricing} <span aria-hidden="true">↓</span></a></header>
+      <header class="section-head"><h2 id="work-head">{c.projectsTitle}<span>.</span></h2><a href="#pricing" class="text-link">{c.pricing} <DirectionIcon direction="down"/></a></header>
       <div class="project-grid">
         {c.featured.map(project => (
           <article class="case">
             <div class={`case-cover ${project.id}`} aria-hidden="true" dir="ltr">
-              {project.id === "ohh" && <><img loading="lazy" src="/studio/ohhzaz.webp" width="500" height="625" alt=""/><div class="ohh-type"><span>SALON BY SIHAM</span><b>OHH<br/><i>ZAZ</i></b></div></>}
-              {project.id === "aero" && <><img loading="lazy" src="/studio/aerocal.webp" width="850" height="530" alt=""/><div class="aero-type">AEROCAL<small>MÉTROLOGIE & ESSAIS</small></div></>}
+              {project.id === "ohh" && <><img loading="lazy" decoding="async" src="/studio/ohhzaz.webp" srcset="/studio/ohhzaz-320.webp 320w, /studio/ohhzaz.webp 550w" sizes="(max-width: 670px) 47vw, (max-width: 1354px) 22vw, 298px" width="550" height="688" alt=""/><div class="ohh-type"><span>SALON BY SIHAM</span><b>OHH<br/><i>ZAZ</i></b></div></>}
+              {project.id === "aero" && <><img loading="lazy" decoding="async" src="/studio/aerocal.webp" srcset="/studio/aerocal-480.webp 480w, /studio/aerocal.webp 830w" sizes={coverSizes} width="830" height="554" alt=""/><div class="aero-type">AEROCAL<small>MÉTROLOGIE & ESSAIS</small></div></>}
               {project.id === "parc" && <div class="parc-type"><small>METROTEC SERVICES</small><b>Parc de<br/><i>moyens.</i></b><span>APPLICATION WEB PROGRESSIVE</span></div>}
-              {project.id === "dix" && <img loading="lazy" src="/projects/dixvino.webp" width="850" height="530" alt=""/>}
+              {project.id === "dix" && <img loading="lazy" decoding="async" src="/projects/dixvino.webp" srcset="/studio/dixvino-480.webp 480w, /projects/dixvino.webp 1280w" sizes={coverSizes} width="1280" height="800" alt=""/>}
             </div>
-            <div class="case-caption"><p class="kicker">{project.type}</p><h3>{project.href ? <a class="case-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}<span class="case-arrow" aria-hidden="true">↗</span></a> : project.name}</h3><p>{project.desc}</p>{!project.href && <small>{c.private}</small>}</div>
+            <div class="case-caption"><p class="kicker">{project.type}</p><h3>{project.href ? <a class="case-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}<span class="case-arrow" aria-hidden="true"><DirectionIcon/></span></a> : project.name}</h3><p>{project.desc}</p>{!project.href && <small>{c.private}</small>}</div>
           </article>
         ))}
       </div>
-      <details class="archive"><summary>{c.more}<span aria-hidden="true">+</span></summary><div class="archive-grid">{archived.map(([name,image,url,source]) => <div><a href={url} target="_blank" rel="noopener noreferrer"><img src={`/projects/${image}.webp`} loading="lazy" width="380" height="222" alt=""/><strong>{name} ↗</strong></a>{source && <a class="code-link" href={source}>GitHub ↗</a>}</div>)}</div></details>
+      <details class="archive"><summary>{c.more}<span aria-hidden="true">+</span></summary><div class="archive-grid">{archived.map(([name,image,url,source]) => <div><a href={url} target="_blank" rel="noopener noreferrer"><img src={`/studio/archive/${image}.webp`} loading="lazy" decoding="async" width="512" height="298" alt=""/><strong>{name} <DirectionIcon/></strong></a>{source && <a class="code-link" href={source}>GitHub <DirectionIcon/></a>}</div>)}</div></details>
     </section>
     <section id="pricing" class="prices section" aria-labelledby="prices-head"><div class="wrap">
       <header class="section-head"><div><p class="kicker">{c.pricing} / DH</p><h2 id="prices-head">{c.sites}<span>.</span></h2></div></header>
@@ -66,13 +72,13 @@ const archived = [
       <div class="tier-grid">{c.tiers.map((tier,index) => <article class:list={["tier",{accent:index===1}]}>
         <h3>{tier.name}</h3><small>{c.from}</small><div class="amount" dir="ltr">{amount(tier.price)} <b>DH</b></div>
         <p>{tier.scope}</p>{tier.example && <a class="example" href={tier.price===1000?c.featured[3].href!:c.featured[0].href!} target="_blank" rel="noopener noreferrer">{c.example} {tier.example} ↗</a>}
-        <a class="tier-link" href={quote(tier.name,tier.price)}>{c.enquire} <span aria-hidden="true">↗</span></a>
+        <a class="tier-link" href={quote(tier.name,tier.price)}>{c.enquire} <DirectionIcon/></a>
       </article>)}</div>
       <h3 class="service-heading">{c.services}</h3><div class="service-grid">{c.serviceList.map(service => <a class="service" href={quote(service.name,service.price)}><div><h4>{service.name}</h4><p>{service.scope}</p></div><span class="service-price"><small>{c.from}</small><strong><bdi>{amount(service.price)} DH</bdi></strong><small>/ {service.unit}</small></span></a>)}</div>
       <p class="costs">{c.costs}</p>
     </div></section>
     <section id="contact" class="wrap contact section"><div><p class="kicker">{c.contact}</p><h2>{c.contactTitle}</h2><p class="section-intro">{c.contactText}</p></div>
-      <div class="contact-actions"><a class="button" href={wa()}>WhatsApp <span aria-hidden="true">↗</span></a><a class="contact-number" href={`tel:${phone}`} dir="ltr">{displayPhone}</a><a class="contact-mail" href={`mailto:${email}`}>{email}</a>
+      <div class="contact-actions"><a class="button" href={wa()}>WhatsApp <DirectionIcon/></a><a class="contact-number" href={`tel:${phone}`} dir="ltr">{displayPhone}</a><a class="contact-mail" href={`mailto:${email}`}>{email}</a>
         <details class="inquiry"><summary>{c.form}</summary><form action="https://formspree.io/f/mrpbgvkq" method="post"><label>{c.name}<input type="text" name="from_name" autocomplete="name" required/></label><label>E-mail<input type="email" name="reply_to" autocomplete="email" required/></label><label>{c.body}<textarea rows="4" name="message" required></textarea></label><button class="button" type="submit">{c.send}</button></form></details>
       </div>
     </section>

@@ -1,13 +1,68 @@
 ---
+import DirectionIcon from "./DirectionIcon.astro";
 import { languages, studio, type Locale } from "../data/studio";
 interface Props { locale?: Locale }
-const { locale="fr" }=Astro.props;
-const copy=studio(locale), current=languages.find(l=>l.id===locale)!;
-const legal=Astro.url.pathname.includes("copyright");
-const base=legal ? current.path : "";
+const { locale = "fr" } = Astro.props;
+const copy = studio(locale);
+const current = languages.find(l => l.id === locale)!;
+const legal = Astro.url.pathname.includes("copyright");
+const base = legal ? current.path : "";
+const sections = [["projects",copy.work],["pricing",copy.pricing],["contact",copy.contact]];
 ---
-<header class="mast"><div class="wrap mast-inner">
-<a class="identity" href={current.path} aria-label="Naoufal Laamouri"><b dir="ltr">N<i>L</i></b><span dir="ltr">Naoufal Laamouri</span></a>
-<nav aria-label={copy.work}><a href={base+"#projects"}>{copy.work}</a><a href={base+"#pricing"}>{copy.pricing}</a><a href={base+"#contact"}>{copy.contact}</a></nav>
-<details class="language"><summary aria-label={copy.lang+" · "+current.label}>{current.short} <span aria-hidden="true">⌄</span></summary><div>{languages.map(l=><a aria-current={l.id===locale ? "page":undefined} href={legal && l.id==="en"?"/en/copyright/":legal && l.id==="fr"?"/copyright/":l.path} lang={l.lang}>{l.label}</a>)}</div></details>
-</div></header>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="identity" href={legal ? current.path : "#home"} aria-label="Naoufal Laamouri">
+      <img src="/brand/nl.svg" width="44" height="44" alt=""/>
+      <span dir="ltr">Naoufal <strong>Laamouri</strong></span>
+    </a>
+    <nav aria-label={copy.work}>
+      {sections.map(([id,label]) => <a href={base + "#" + id}>{label}</a>)}
+    </nav>
+    <details class="language">
+      <summary aria-label={copy.lang + " · " + current.label}>{current.short}<DirectionIcon direction="chevron"/></summary>
+      <div>{languages.map(l => <a aria-current={l.id === locale ? "page" : undefined} href={legal && l.id === "en" ? "/en/copyright/" : legal && l.id === "fr" ? "/copyright/" : l.path} lang={l.lang}>{l.label}</a>)}</div>
+    </details>
+  </div>
+</header>
+<script>
+  const language = document.querySelector<HTMLDetailsElement>(".language")!;
+  const disclosure = language.querySelector("summary")!;
+  document.addEventListener("click", event => {
+    if (language.open && event.target instanceof Node && !language.contains(event.target)) language.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && language.open) {
+      language.open = false;
+      disclosure.focus();
+    }
+  });
+  language.addEventListener("focusout", event => {
+    if (event.relatedTarget instanceof Node && !language.contains(event.relatedTarget)) language.open = false;
+  });
+
+  const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('.mast nav a[href^="#"]')];
+  const targets = sectionLinks.map(link => document.getElementById(link.hash.slice(1))!);
+  if (targets.length && "IntersectionObserver" in window) {
+    let marker = 0;
+    const update = () => {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const active = atEnd ? targets.at(-1) : targets.filter(section => section.getBoundingClientRect().top <= marker + 1).at(-1);
+      sectionLinks.forEach((link, index) => {
+        if (targets[index] === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    let observer: IntersectionObserver;
+    const observeSections = () => {
+      marker = Math.round(window.innerHeight * 0.4);
+      observer?.disconnect();
+      observer = new IntersectionObserver(update, { rootMargin: `0px 0px -${window.innerHeight - marker}px 0px` });
+      targets.forEach(section => observer.observe(section));
+    };
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    const footer = document.querySelector("footer");
+    if (footer) new IntersectionObserver(update, { threshold: [0, 1] }).observe(footer);
+    window.addEventListener("pageshow", update);
+  }
+</script>

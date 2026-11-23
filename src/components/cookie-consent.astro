@@ -45,8 +45,8 @@ const copy = isEnglish
   </div>
 </div>
 
-<div id="cookie-preferences" class="cookie-preferences" hidden>
-  <div class="cookie-preferences__panel" role="dialog" aria-modal="true" aria-labelledby="cookie-preferences-title">
+<dialog id="cookie-preferences" class="cookie-preferences" aria-labelledby="cookie-preferences-title">
+  <div class="cookie-preferences__panel">
     <div class="cookie-preferences__header">
       <p id="cookie-preferences-title" class="cookie-consent__title">{copy.title}</p>
       <button type="button" class="cookie-preferences__close" data-cookie-action="close" aria-label={copy.close}>×</button>
@@ -65,7 +65,7 @@ const copy = isEnglish
     </label>
     <button type="button" class="cookie-preferences__save" data-cookie-action="save">{copy.save}</button>
   </div>
-</div>
+</dialog>
 
 <script is:inline>
   const consentCookieName = "naoufal_cookie_consent";
@@ -98,14 +98,14 @@ const copy = isEnglish
     }));
     document.cookie = `${consentCookieName}=${value}; Max-Age=${consentMaxAge}; Path=/; SameSite=Lax`;
     consentBanner.hidden = true;
-    preferencesPanel.hidden = true;
+    if (preferencesPanel.open) preferencesPanel.close();
   }
 
   function openPreferences() {
     const consent = readConsent();
     preferencesInput.checked = Boolean(consent?.preferences);
     analyticsInput.checked = Boolean(consent?.analytics);
-    preferencesPanel.hidden = false;
+    if (!preferencesPanel.open) preferencesPanel.showModal();
   }
 
   document.querySelectorAll("[data-cookie-action]").forEach((control) => {
@@ -115,13 +115,18 @@ const copy = isEnglish
       if (action === "reject") writeConsent(false, false);
       if (action === "manage") openPreferences();
       if (action === "save") writeConsent(preferencesInput.checked, analyticsInput.checked);
-      if (action === "close") preferencesPanel.hidden = true;
+      if (action === "close") preferencesPanel.close();
     });
   });
 
   // Optional preferences stay disabled until the visitor opens the footer settings.
 
   window.addEventListener("open-cookie-settings", openPreferences);
+  preferencesPanel.addEventListener("click", event => {
+    if (event.target !== preferencesPanel) return;
+    const rect = preferencesPanel.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) preferencesPanel.close();
+  });
 </script>
 
 <style>
@@ -129,8 +134,7 @@ const copy = isEnglish
     display: none !important;
   }
 
-  .cookie-consent,
-  .cookie-preferences {
+  .cookie-consent {
     position: fixed;
     inset: auto 1rem 1rem;
     z-index: 200;
@@ -144,8 +148,7 @@ const copy = isEnglish
     border: 1px solid var(--white-icon-tr);
     border-radius: 0.85rem;
     background: #fbfaf6;
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(16px);
+    box-shadow: 0 1rem 3rem rgba(22, 51, 38, 0.16);
   }
 
   .cookie-consent__title {
@@ -194,12 +197,19 @@ const copy = isEnglish
   }
 
   .cookie-preferences {
+    position: fixed;
     inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    background: rgba(0, 0, 0, 0.42);
+    width: min(28rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: .85rem;
+    color: var(--ink);
+    background: var(--paper);
   }
+  .cookie-preferences:not([open]) { display: none; }
+  .cookie-preferences::backdrop { background: #152a23a1; }
 
   .cookie-preferences__panel {
     width: min(100%, 28rem);
@@ -247,8 +257,7 @@ const copy = isEnglish
   }
 
   @media (max-width: 480px) {
-    .cookie-consent,
-    .cookie-preferences {
+    .cookie-consent {
       inset-inline: 0.65rem;
       bottom: 0.65rem;
     }
