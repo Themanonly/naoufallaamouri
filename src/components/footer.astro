@@ -1,7 +1,8 @@
 ---
 import { studio, type Locale } from "../data/studio";
+import DirectionIcon from "./DirectionIcon.astro";
 interface Props { locale?: Locale }
 const { locale="fr" }=Astro.props;
 const c=studio(locale);
 ---
-<footer class="footer"><div class="wrap"><span>© {new Date().getFullYear()} Naoufal Laamouri</span><div><a href="https://www.linkedin.com/in/themannaoufallaamouri/">LinkedIn ↗</a><a href="https://github.com/Themanonly">GitHub ↗</a><a href={locale==="en"?"/en/copyright/":"/copyright/"}>{c.legal}</a><button type="button" onclick="window.dispatchEvent(new Event('open-cookie-settings'))">{c.cookies}</button></div></div></footer>
+<footer class="footer"><div class="wrap"><span>© {new Date().getFullYear()} Naoufal Laamouri</span><div><a href="https://www.linkedin.com/in/themannaoufallaamouri/">LinkedIn <DirectionIcon/></a><a href="https://github.com/Themanonly">GitHub <DirectionIcon/></a><a href={locale==="en"?"/en/copyright/":"/copyright/"}>{c.legal}</a><button type="button" onclick="window.dispatchEvent(new Event('open-cookie-settings'))">{c.cookies}</button></div></div></footer>

@@ -95,12 +95,12 @@ h2, .service-heading { font-family: Georgia,"Times New Roman",serif; font-weight
 .case-cover img { width: 100%; height: 100%; object-fit: cover; }
 .case:has(.case-link:focus-visible) { outline: 2px solid var(--green); outline-offset: 5px; border-radius: 10px; }
 .case-link:focus-visible { outline: none; }
-.ohh { background: #e9decb; color: #3e3226; display: flex; }
-.ohh img { position: absolute; right: 0; width: 51%; object-position: center 34%; }
-.ohh-type { width: 49%; align-self: center; padding: 5% 7%; }
-.ohh-type span, .aero-type small, .parc-type small, .parc-type span { display: block; letter-spacing: .16em; font: 650 clamp(7px,.63vw,10px)/1.4 Montserrat, sans-serif; letter-spacing: .16em; }
-.ohh-type b { display: block; font: 400 clamp(36px,4.5vw,73px)/.8 Georgia,serif; letter-spacing: -.08em; margin-top: 13%; }
-.ohh-type i { font-weight: 400; }
+.ohh { background: #e8ddca; isolation: isolate; }
+.salon-paper { position: absolute; inset: 0; }
+.ohh .salon-signature { position: absolute; inset: 0 auto 0 0; width: 55%; mask-image: linear-gradient(to right, #000 82%, transparent); }
+.salon-window { position: absolute; inset: 8% 4% 7% 50%; overflow: hidden; border-radius: 50% 50% 2px 2px / 48% 48% 2px 2px; box-shadow: 0 0 0 3px #f3eada, 0 0 0 4px #aa8657; }
+.salon-window img { object-position: 55% center; }
+.aero-type small, .parc-type small, .parc-type span { display: block; font: 650 clamp(7px,.63vw,10px)/1.4 Montserrat, sans-serif; letter-spacing: .16em; }
 .aero { background: #113b50; }
 .aero::after { content:""; position: absolute; inset: 0; background: linear-gradient(15deg,#0c3048eb,transparent 88%); }
 .aero .aero-type { position: absolute; z-index: 1; bottom: 11%; left: 7%; color: #fff; font-size: clamp(25px,3.2vw,56px); font-weight: 650; letter-spacing: .025em; line-height: 1; }
@@ -127,7 +127,7 @@ h2, .service-heading { font-family: Georgia,"Times New Roman",serif; font-weight
 .archive-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; padding-bottom: 20px; }
 .archive-grid img { width: 100%; height: auto; aspect-ratio: 1.72; object-fit: cover; border-radius: 3px; }
 .archive-grid strong, .code-link { font-size: 12px; }
-.archive-grid .direction-icon { width: 11px; height: 11px; }
+.archive-grid .direction-icon, .footer .direction-icon, .example .direction-icon { width: 11px; height: 11px; }
 .archive-grid a:focus-visible { display: block; }
 .archive-grid strong { display: inline-flex; align-items: center; gap: 5px; padding-block: 6px; }
 .code-link { display: block; color: var(--green); }
@@ -183,7 +183,7 @@ h2, .service-heading { font-family: Georgia,"Times New Roman",serif; font-weight
   .case-arrow, .button { transition: background-color .18s ease, color .18s ease; }
   @media (hover:hover) and (pointer:fine) {
     .case-cover img { transition: transform .35s ease-out; }
-    .case:has(.case-link:hover) .case-cover img { transform: scale(1.025); }
+    .case:has(.case-link:hover) :is(.case-cover:not(.ohh), .salon-window) img { transform: scale(1.025); }
     .button:hover .direction-icon, .tier-link:hover .direction-icon { transform: translate(2px,-2px); }
   }
 }
@@ -223,7 +223,6 @@ h2, .service-heading { font-family: Georgia,"Times New Roman",serif; font-weight
   .archive summary, .text-link, .tier-link, .inquiry summary { min-height: 44px; }
   .inquiry summary { display: flex; align-items: center; }
   .case-cover { aspect-ratio: 1.95; }
-  .ohh-type b { font-size: clamp(43px,10vw,60px); }
   .aero .aero-type { font-size: 34px; }
   .parc-type b { font-size: 44px; }
   .tier-grid { gap: 10px; margin-bottom: 28px; }
